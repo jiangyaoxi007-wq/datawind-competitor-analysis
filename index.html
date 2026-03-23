@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>火山引擎 DataWind 竞品分析报告</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d0f14;
+      --bg2: #13161e;
+      --bg3: #1a1e2a;
+      --bg4: #22263a;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --text: #e8eaf0;
+      --text2: #9aa0b5;
+      --text3: #6b7290;
+      --accent: #4f8eff;
+      --accent2: #7c5cfc;
+      --accent3: #00d4aa;
+      --warn: #ff6b6b;
+      --warn2: #ffa94d;
+      --green: #51cf66;
+      --dw-blue: #1664FF;
+      --finebi-teal: #00b4c6;
+      --quickbi-orange: #FF6A00;
+      --powerbi-yellow: #F2C94C;
+      --tableau-blue: #1F77B4;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+    /* ===== LAYOUT ===== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,15,20,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 15px; color: var(--text);
+    }
+    .nav-brand .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); display: inline-block;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: var(--text2); font-size: 13px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 80px 0 64px;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79,142,255,0.12) 0%, transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-meta {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hero-tag {
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; padding: 4px 10px;
+      border: 1px solid rgba(79,142,255,0.4);
+      border-radius: 20px; color: var(--accent);
+      background: rgba(79,142,255,0.08);
+    }
+    .hero-date { font-size: 13px; color: var(--text3); }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.65) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 16px; color: var(--text2);
+      max-width: 600px; margin-bottom: 36px; line-height: 1.7;
+    }
+    .hero-stats {
+      display: flex; gap: 32px; flex-wrap: wrap;
+    }
+    .hero-stat { display: flex; flex-direction: column; }
+    .hero-stat .num {
+      font-size: 28px; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-stat .label { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+    /* ===== SECTION ===== */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; }
+    .section-header { margin-bottom: 40px; }
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800; color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section-desc { font-size: 15px; color: var(--text2); max-width: 680px; }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color .2s;
+    }
+    .card:hover { border-color: var(--border2); }
+
+    /* ===== GRID ===== */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* ===== STAR RATING ===== */
+    .stars { color: var(--powerbi-yellow); font-size: 14px; letter-spacing: 1px; }
+    .stars-gray { color: var(--text3); }
+
+    /* ===== BADGE ===== */
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 4px;
+      border: 1px solid;
+    }
+    .badge-blue { color: var(--accent); border-color: rgba(79,142,255,0.4); background: rgba(79,142,255,0.08); }
+    .badge-green { color: var(--green); border-color: rgba(81,207,102,0.4); background: rgba(81,207,102,0.08); }
+    .badge-red { color: var(--warn); border-color: rgba(255,107,107,0.4); background: rgba(255,107,107,0.08); }
+    .badge-orange { color: var(--warn2); border-color: rgba(255,169,77,0.4); background: rgba(255,169,77,0.08); }
+    .badge-purple { color: var(--accent2); border-color: rgba(124,92,252,0.4); background: rgba(124,92,252,0.08); }
+
+    /* ===== PRODUCT IDENTITY CARDS ===== */
+    .product-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .product-card.dw::before { background: linear-gradient(90deg, var(--dw-blue), var(--accent2)); }
+    .product-card.finebi::before { background: linear-gradient(90deg, var(--finebi-teal), #00e0ff); }
+    .product-card.quickbi::before { background: linear-gradient(90deg, var(--quickbi-orange), #FFB347); }
+    .product-card.powerbi::before { background: linear-gradient(90deg, var(--powerbi-yellow), #F7971E); }
+    .product-card.tableau::before { background: linear-gradient(90deg, var(--tableau-blue), #4ECDC4); }
+
+    .product-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .product-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .product-icon.dw { background: rgba(22,100,255,0.2); }
+    .product-icon.finebi { background: rgba(0,180,198,0.2); }
+    .product-icon.quickbi { background: rgba(255,106,0,0.2); }
+    .product-icon.powerbi { background: rgba(242,201,76,0.2); }
+    .product-icon.tableau { background: rgba(31,119,180,0.2); }
+
+    .product-name { font-size: 16px; font-weight: 700; color: var(--text); }
+    .product-maker { font-size: 12px; color: var(--text3); margin-top: 2px; }
+    .product-slogan {
+      font-size: 13px; color: var(--text2);
+      font-style: italic; margin-bottom: 16px;
+      padding-left: 14px;
+      border-left: 2px solid var(--border2);
+    }
+    .product-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* ===== SCORES ===== */
+    .score-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .score-row:last-child { border-bottom: none; }
+    .score-label { flex: 1; font-size: 13px; color: var(--text2); }
+    .score-bar-wrap {
+      flex: 2; height: 6px; background: var(--bg4);
+      border-radius: 3px; overflow: hidden;
+    }
+    .score-bar { height: 100%; border-radius: 3px; }
+    .score-val { font-size: 13px; font-weight: 700; color: var(--text); width: 30px; text-align: right; }
+
+    /* ===== COMPARISON TABLE ===== */
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .cmp-table th {
+      text-align: left; padding: 12px 16px;
+      background: var(--bg3);
+      border-bottom: 2px solid var(--border2);
+      font-weight: 700; color: var(--text2);
+      font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
+    }
+    .cmp-table th:first-child { border-radius: 8px 0 0 0; }
+    .cmp-table th:last-child { border-radius: 0 8px 0 0; }
+    .cmp-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text2);
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .cmp-table td:first-child { color: var(--text); font-weight: 600; }
+    .cmp-table .highlight { color: var(--text); }
+    .cmp-table .dim { color: var(--text3); }
+    .cmp-icon-yes { color: var(--green); }
+    .cmp-icon-no { color: var(--warn); }
+    .cmp-icon-partial { color: var(--warn2); }
+
+    /* ===== INSIGHT BLOCKS ===== */
+    .insight-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      position: relative;
+      padding-left: 56px;
+    }
+    .insight-block::before {
+      content: attr(data-icon);
+      position: absolute; left: 18px; top: 18px;
+      font-size: 22px;
+    }
+    .insight-block h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .insight-block p { font-size: 13px; color: var(--text2); line-height: 1.65; }
+
+    .insight-block.strength { border-left: 3px solid var(--green); }
+    .insight-block.weakness { border-left: 3px solid var(--warn); }
+    .insight-block.opportunity { border-left: 3px solid var(--accent); }
+    .insight-block.threat { border-left: 3px solid var(--warn2); }
+
+    /* ===== QUOTE ===== */
+    .user-quote {
+      background: var(--bg3);
+      border-left: 3px solid var(--accent2);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 20px;
+      margin: 10px 0;
+    }
+    .user-quote p { font-size: 13px; color: var(--text2); font-style: italic; line-height: 1.7; }
+    .user-quote .source { font-size: 11px; color: var(--text3); margin-top: 6px; }
+
+    /* ===== RADAR CHART PLACEHOLDER ===== */
+    .radar-wrap {
+      display: flex; gap: 24px; align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .radar-chart {
+      flex: 1; min-width: 280px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    /* ===== PRICE TABLE ===== */
+    .price-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .price-card.featured {
+      border-color: rgba(79,142,255,0.4);
+      background: linear-gradient(135deg, var(--bg2) 0%, rgba(79,142,255,0.05) 100%);
+    }
+    .price-name { font-size: 13px; font-weight: 700; color: var(--text2); margin-bottom: 8px; }
+    .price-num { font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .price-unit { font-size: 12px; color: var(--text3); }
+    .price-divider { border-top: 1px solid var(--border); margin: 16px 0; }
+    .price-features { list-style: none; text-align: left; }
+    .price-features li {
+      font-size: 12px; color: var(--text2);
+      padding: 4px 0;
+      display: flex; gap: 8px;
+    }
+    .price-features li::before { content: '✓'; color: var(--green); flex-shrink: 0; }
+
+    /* ===== DESIGN ANALYSIS ===== */
+    .ui-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .ui-grid { grid-template-columns: 1fr; } }
+
+    .ui-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .ui-card-header {
+      padding: 14px 18px;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .ui-card-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .ui-card-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .ui-card-body { padding: 18px; }
+    .ui-trait { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .ui-trait:last-child { border-bottom: none; }
+    .ui-trait-key { font-size: 12px; color: var(--text3); }
+    .ui-trait-val { font-size: 12px; color: var(--text); font-weight: 600; }
+
+    /* ===== CTA / CONCLUSION ===== */
+    .conclusion-box {
+      background: linear-gradient(135deg, rgba(79,142,255,0.08) 0%, rgba(124,92,252,0.08) 100%);
+      border: 1px solid rgba(79,142,255,0.2);
+      border-radius: 16px;
+      padding: 36px 40px;
+      text-align: center;
+    }
+    .conclusion-box h3 { font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+    .conclusion-box p { font-size: 15px; color: var(--text2); max-width: 600px; margin: 0 auto 24px; line-height: 1.7; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .footer p { font-size: 13px; color: var(--text3); }
+
+    /* ===== POSITION MATRIX ===== */
+    .matrix-wrap {
+      position: relative;
+      width: 100%; max-width: 540px;
+      aspect-ratio: 1;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .matrix-axis-h {
+      position: absolute; left: 5%; right: 5%; top: 50%;
+      height: 1px; background: var(--border2);
+    }
+    .matrix-axis-v {
+      position: absolute; top: 5%; bottom: 5%; left: 50%;
+      width: 1px; background: var(--border2);
+    }
+    .matrix-label {
+      position: absolute; font-size: 11px; color: var(--text3); font-weight: 600;
+      letter-spacing: .05em; text-transform: uppercase;
+    }
+    .matrix-dot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .matrix-dot-circle {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid;
+    }
+    .matrix-dot-label {
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+
+    /* ===== TAG LIST ===== */
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag {
+      font-size: 11px; padding: 3px 10px; border-radius: 20px;
+      background: var(--bg3); border: 1px solid var(--border);
+      color: var(--text2);
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+    /* ===== HIGHLIGHT ROW ===== */
+    .highlight-row {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .highlight-item {
+      flex: 1; min-width: 200px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .highlight-item .hi-icon { font-size: 24px; margin-bottom: 10px; }
+    .highlight-item .hi-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .highlight-item .hi-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+    /* ===== PRINT ===== */
+    @media print {
+      .nav { display: none; }
+      body { background: #fff; color: #111; }
+    }
+
+    /* ===== CANVAS for SVG charts ===== */
+    svg text { font-family: -apple-system, "PingFang SC", sans-serif; }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="dot"></span>
+      竞品分析 · DataWind
+    </div>
+    <div class="nav-links">
+      <a href="#overview">产品概览</a>
+      <a href="#design">UI/UX</a>
+      <a href="#feature">功能对比</a>
+      <a href="#pricing">定价</a>
+      <a href="#swot">竞争态势</a>
+      <a href="#conclusion">结论</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-meta">
+      <span class="hero-tag">竞品分析报告</span>
+      <span class="hero-date">2026 · 03</span>
+    </div>
+    <h1>火山引擎 <span>DataWind</span><br/>智能数据洞察竞品分析</h1>
+    <p class="hero-desc">
+      从产品体验设计师视角，系统对比 DataWind 与帆软 FineBI、阿里云 Quick BI、
+      Microsoft Power BI、Tableau 五款主流 BI 产品在 UI/UX、功能深度、
+      定价策略和竞争态势上的差异，寻找设计机会与突破方向。
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">5</span><span class="label">核心竞品</span></div>
+      <div class="hero-stat"><span class="num">8</span><span class="label">对比维度</span></div>
+      <div class="hero-stat"><span class="num">千亿级</span><span class="label">DataWind 数据处理量</span></div>
+      <div class="hero-stat"><span class="num">80%</span><span class="label">字节内部员工使用率</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: 定价对比 ===== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">定价策略</div>
+      <h2 class="section-title">定价模式 · 套餐对比 · 性价比分析</h2>
+      <p class="section-desc">系统梳理五款 BI 产品的定价逻辑，识别 DataWind 在定价策略上的机会与风险。</p>
+    </div>
+
+    <!-- 定价卡片 -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:40px;">
+
+      <!-- DataWind -->
+      <div class="price-card featured">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">🌋</span>
+          <span style="font-size:13px;font-weight:700;color:var(--dw-blue);">DataWind</span>
+        </div>
+        <div class="price-name">个人版</div>
+        <div class="price-num">¥688</div>
+        <div class="price-unit">/年 · 唯一公开定价</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>个人在线可视化分析</li>
+          <li>基础图表和仪表盘</li>
+        </ul>
+        <div class="price-divider"></div>
+        <div class="price-name" style="color:var(--warn2);">企业版 / 私有化</div>
+        <div class="price-num" style="font-size:18px;color:var(--text2);">商务报价</div>
+        <div class="price-unit">需联系销售</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>SaaS 企业多版本</li>
+          <li>私有化部署版</li>
+          <li>数字大屏高级版</li>
+        </ul>
+      </div>
+
+      <!-- FineBI -->
+      <div class="price-card">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">📊</span>
+          <span style="font-size:13px;font-weight:700;color:var(--finebi-teal);">FineBI</span>
+        </div>
+        <div class="price-name">免费试用</div>
+        <div class="price-num" style="color:var(--green);">Free</div>
+        <div class="price-unit">申请 Demo 演示</div>
+        <div class="price-divider"></div>
+        <div class="price-name" style="color:var(--warn2);">企业授权</div>
+        <div class="price-num" style="font-size:18px;color:var(--text2);">商务报价</div>
+        <div class="price-unit">电话 400-811-8890</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>私有化部署（主力）</li>
+          <li>36000+ 企业客户</li>
+          <li>完整指标中心</li>
+          <li>企业级培训支持</li>
+        </ul>
+      </div>
+
+      <!-- Quick BI -->
+      <div class="price-card">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">⚡</span>
+          <span style="font-size:13px;font-weight:700;color:var(--quickbi-orange);">Quick BI</span>
+        </div>
+        <div class="price-name">个人高级版</div>
+        <div class="price-num" style="color:var(--quickbi-orange);">¥158</div>
+        <div class="price-unit">/月 · 1人</div>
+        <div class="price-divider"></div>
+        <div class="price-name">企业高级版</div>
+        <div class="price-num" style="font-size:20px;">¥750</div>
+        <div class="price-unit">/月 · 10人</div>
+        <div class="price-divider"></div>
+        <div class="price-name">企业专业版</div>
+        <div class="price-num" style="font-size:18px;">¥10,000</div>
+        <div class="price-unit">/月 · 50人</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>5大智能小Q Agent</li>
+          <li>44种数据源</li>
+          <li>ISO 27001/27018 认证</li>
+        </ul>
+      </div>
+
+      <!-- Power BI -->
+      <div class="price-card">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">🔶</span>
+          <span style="font-size:13px;font-weight:700;color:var(--powerbi-yellow);">Power BI</span>
+        </div>
+        <div class="price-name">免费版</div>
+        <div class="price-num" style="color:var(--green);">¥0</div>
+        <div class="price-unit">个人创建报表</div>
+        <div class="price-divider"></div>
+        <div class="price-name">Pro 版</div>
+        <div class="price-num" style="color:var(--powerbi-yellow);">¥108</div>
+        <div class="price-unit">/用户/月（年付含税）</div>
+        <div class="price-divider"></div>
+        <div class="price-name">Premium Per User</div>
+        <div class="price-num" style="font-size:18px;">¥186</div>
+        <div class="price-unit">/用户/月（年付含税）</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>支持支付宝/银联</li>
+          <li>6个月收回投资</li>
+          <li>ROI 321%</li>
+        </ul>
+      </div>
+
+      <!-- Tableau -->
+      <div class="price-card">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">📈</span>
+          <span style="font-size:13px;font-weight:700;color:var(--tableau-blue);">Tableau</span>
+        </div>
+        <div class="price-name">Viewer</div>
+        <div class="price-num" style="color:var(--tableau-blue);">$15</div>
+        <div class="price-unit">/用户/月（年付，USD）</div>
+        <div class="price-divider"></div>
+        <div class="price-name">Explorer</div>
+        <div class="price-num" style="font-size:20px;">$42</div>
+        <div class="price-unit">/用户/月（年付）</div>
+        <div class="price-divider"></div>
+        <div class="price-name">Creator</div>
+        <div class="price-num" style="font-size:18px;">$75</div>
+        <div class="price-unit">/用户/月（年付）</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>⚠️ 无人民币定价</li>
+          <li>无中国本地化支持</li>
+          <li>Tableau+ 高阶版联系销售</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 定价策略洞察 -->
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-label">策略分析</div>
+      <h3 class="section-title" style="font-size:18px;">定价策略洞察</h3>
+    </div>
+    <div class="grid-2" style="gap:16px;">
+      <div class="insight-block weakness" data-icon="⚠️">
+        <h4>DataWind 定价透明度不足</h4>
+        <p>仅个人版 ¥688/年有公开价格，企业版全靠商务报价。相比 Quick BI 清晰的阶梯定价（¥158→¥750→¥10,000/月），DataWind 的价格不透明增加了中小企业的决策成本，尤其不利于 SEO 自然流量转化。
+        <br/><br/>💡 建议：推出至少一个面向中小企业的公开定价套餐（如20用户/月，¥xxx），降低采购摩擦。</p>
+      </div>
+      <div class="insight-block strength" data-icon="💰">
+        <h4>个人版 ¥688/年具竞争力</h4>
+        <p>与 Quick BI 个人版 ¥158/月（≈¥1,896/年）相比，DataWind 个人版 ¥688/年价格优势显著，适合个人分析师和小团队入门尝试。<br/><br/>
+        Power BI Pro 的 ¥108/月（¥1,296/年）在功能深度和生态上仍具竞争力，DataWind 在获客早期应加大个人版推广力
+<!-- ===== SECTION 2: UI/UX 设计分析 ===== -->
+<section id="design">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">UI/UX 设计分析</div>
+      <h2 class="section-title">视觉风格 · 交互设计 · 信息架构</h2>
+      <p class="section-desc">从产品设计师视角深度解析五款 BI 产品的视觉语言、交互模式和体验亮点。</p>
+    </div>
+
+    <!-- DataWind UI 详细分析 -->
+    <div style="margin-bottom:40px;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+        <div style="width:4px;height:24px;background:linear-gradient(180deg,var(--dw-blue),var(--accent2));border-radius:2px;"></div>
+        <h3 style="font-size:18px;font-weight:700;color:var(--text);">DataWind — 深度 UI/UX 体验报告</h3>
+      </div>
+
+      <!-- 整体评分 -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:24px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;font-weight:800;color:var(--accent);">⭐⭐⭐⭐</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">视觉吸引力</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;font-weight:800;color:var(--accent);">⭐⭐⭐⭐</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">操作直觉性</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;font-weight:800;color:var(--accent);">⭐⭐⭐⭐⭐</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">信息清晰度</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;font-weight:800;color:var(--accent);">⭐⭐⭐⭐</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">学习成本</div>
+        </div>
+      </div>
+
+      <!-- 信息架构 -->
+      <div class="card" style="margin-bottom:20px;">
+        <h4 style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:16px;">🗺️ 信息架构</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+            <div class="ui-trait"><span class="ui-trait-key">导航类型</span><span class="ui-trait-val">左侧折叠树形 + 顶部 Tab 分页</span></div>
+            <div class="ui-trait"><span class="ui-trait-key">一级模块数</span><span class="ui-trait-val">约6个（仪表盘/大屏/数字孪生等）</span></div>
+            <div class="ui-trait"><span class="ui-trait-key">层级深度</span><span class="ui-trait-val">最深 3 层（目录→报告→图表）</span></div>
+            <div class="ui-trait"><span class="ui-trait-key">新手友好度</span><span class="ui-trait-val">⭐⭐⭐⭐ · 2h 可上手</span></div>
+          </div>
+          <div>
+            <div class="ui-trait"><span class="ui-trait-key">筛选器位置</span><span class="ui-trait-val">内嵌于报告顶部，随页面固定</span></div>
+            <div class="ui-trait"><span class="ui-trait-key">AI 入口位置</span><span class="ui-trait-val">图表卡片内嵌 + 点击触发归因弹层</span></div>
+            <div class="ui-trait"><span class="ui-trait-key">功能密度</span><span class="ui-trait-val">适中 · 各区块职责清晰</span></div>
+            <div class="ui-trait"><span class="ui-trait-key">响应式支持</span><span class="ui-trait-val">多端适配（PC/移动/大屏）</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 设计亮点 & 痛点 -->
+      <div class="grid-2" style="gap:16px;">
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px;">✨ 设计亮点（Top 3）</h4>
+          <div class="insight-block strength" data-icon="🎯" style="margin-bottom:10px;">
+            <h4>叙事型仪表盘设计</h4>
+            <p>报告不是图表堆叠，而是"封面标题 + 目标描述 + AI文字洞察 + 图表"的叙事结构，体现「数据故事化」意图。💡 启示：可借鉴此模式，在报告顶部增加「摘要」层，帮助决策层快速获取结论。</p>
+          </div>
+          <div class="insight-block strength" data-icon="🤖" style="margin-bottom:10px;">
+            <h4>AI 洞察自然嵌入</h4>
+            <p>AI 分析卡片以「淡蓝渐变背景 + 球形渐变图标」区分于普通白卡，视觉上清晰标识 AI 内容而不打扰数据浏览流。💡 启示：AI 内容的视觉差异化处理是可参考的设计规范。</p>
+          </div>
+          <div class="insight-block strength" data-icon="🎨" style="margin-bottom:10px;">
+            <h4>品牌蓝色体系克制统一</h4>
+            <p>整体坚守 #1664FF 主蓝 + 白色 + 浅灰三色体系，图表颜色克制（单色主导），避免了 BI 工具常见的「彩虹图表」问题。💡 启示：颜色规范约束是提升数据可读性的关键。</p>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:13px;font-weight:700;color:var(--warn);margin-bottom:12px;">🔧 体验痛点（Top 3）</h4>
+          <div class="insight-block weakness" data-icon="⚡" style="margin-bottom:10px;">
+            <h4>复杂模型处理体验断层</h4>
+            <p>自然语言界面流畅，但遇到 Join 关联、Unix 时间戳等复杂操作时，体验突然跌入「技术配置」模式，新手用户无法自助完成。💡 改进建议：增加智能模型诊断提示，识别复杂情况并主动引导。</p>
+          </div>
+          <div class="insight-block weakness" data-icon="🔒" style="margin-bottom:10px;">
+            <h4>数据安全感知缺失</h4>
+            <p>字节系背景导致企业用户存在数据泄露顾虑，但产品界面缺乏安全感知的明显设计（如实时加密状态、数据流向可视化）。💡 改进建议：在管理员界面增加「数据安全看板」，提升企业用户信任感。</p>
+          </div>
+          <div class="insight-block weakness" data-icon="📚" style="margin-bottom:10px;">
+            <h4>第三方教程生态薄弱</h4>
+            <p>相比帆软（36000+企业客户沉淀）和 Power BI（全球最大 BI 社区），DataWind 的第三方教程、社区讨论、插件扩展极度匮乏。💡 改进建议：开放模板市场，激励用户创作和分享分析模板。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 竞品 UI 横向对比 -->
+    <div class="section-header" style="margin-bottom:24px;">
+      <div class="section-label">视觉对比</div>
+      <h3 class="section-title" style="font-size:20px;">五款产品视觉风格横向对比</h3>
+    </div>
+
+    <div class="ui-grid" style="margin-bottom:24px;">
+      <!-- FineBI -->
+      <div class="ui-card">
+        <div class="ui-card-header">
+          <div class="ui-card-dot" style="background:var(--finebi-teal);"></div>
+          <span class="ui-card-title">帆软 FineBI</span>
+          <span class="badge badge-blue" style="margin-left:auto;font-size:10px;">企业稳健型</span>
+        </div>
+        <div class="ui-card-body">
+          <div class="ui-trait"><span class="ui-trait-key">整体风格</span><span class="ui-trait-val">现代商务蓝，层次丰富</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">主色调</span><span class="ui-trait-val">#1890FF 天蓝 + 白</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">AI 功能形态</span><span class="ui-trait-val">独立 FineChatBI 模块</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">信息架构</span><span class="ui-trait-val">指标中心为核心枢纽</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">设计亮点</span><span class="ui-trait-val">浮动卡片叠层展示，层次感强</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">设计不足</span><span class="ui-trait-val">学习曲线略高，配置项繁多</span></div>
+        </div>
+      </div>
+
+      <!-- Quick BI -->
+      <div class="ui-card">
+        <div class="ui-card-header">
+          <div class="ui-card-dot" style="background:var(--quickbi-orange);"></div>
+          <span class="ui-card-title">阿里云 Quick BI</span>
+          <span class="badge badge-green" style="margin-left:auto;font-size:10px;">iF 设计奖 2025</span>
+        </div>
+        <div class="ui-card-body">
+          <div class="ui-trait"><span class="ui-trait-key">整体风格</span><span class="ui-trait-val">轻量简洁，阿里云设计语言</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">主色调</span><span class="ui-trait-val">#1677FF 蓝 + 橙色强调</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">AI 功能形态</span><span class="ui-trait-val">5大智能小Q Agent，品牌化突出</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">信息架构</span><span class="ui-trait-val">决策层→管理层→执行层分层导航</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">设计亮点</span><span class="ui-trait-val">Agent 品牌人格化，亲和力强</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">设计不足</span><span class="ui-trait-val">复杂报表支持弱于帆软</span></div>
+        </div>
+      </div>
+
+      <!-- Power BI -->
+      <div class="ui-card">
+        <div class="ui-card-header">
+          <div class="ui-card-dot" style="background:var(--powerbi-yellow);"></div>
+          <span class="ui-card-title">Microsoft Power BI</span>
+          <span class="badge badge-orange" style="margin-left:auto;font-size:10px;">全球最大生态</span>
+        </div>
+        <div class="ui-card-body">
+          <div class="ui-trait"><span class="ui-trait-key">整体风格</span><span class="ui-trait-val">Fluent Design，白色极简</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">主色调</span><span class="ui-trait-val">金黄渐变橙（品牌象征色）</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">AI 功能形态</span><span class="ui-trait-val">Azure AI 深度嵌入，Fabric 平台</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">信息架构</span><span class="ui-trait-val">报表→数据集→工作区三级体系</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">设计亮点</span><span class="ui-trait-val">与 Teams/Excel 无缝嵌入，零切换成本</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">设计不足</span><span class="ui-trait-val">界面复杂，DAX 学习曲线陡峭</span></div>
+        </div>
+      </div>
+
+      <!-- Tableau -->
+      <div class="ui-card">
+        <div class="ui-card-header">
+          <div class="ui-card-dot" style="background:var(--tableau-blue);"></div>
+          <span class="ui-card-title">Tableau</span>
+          <span class="badge badge-purple" style="margin-left:auto;font-size:10px;">可视化标杆</span>
+        </div>
+        <div class="ui-card-body">
+          <div class="ui-trait"><span class="ui-trait-key">整体风格</span><span class="ui-trait-val">数据优先，极简专业</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">主色调</span><span class="ui-trait-val">Tableau 蓝 + 白色背景</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">AI 功能形态</span><span class="ui-trait-val">Einstein Copilot，Tableau Pulse</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">信息架构</span><span class="ui-trait-val">Workbook→Sheet→Dashboard 三层</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">设计亮点</span><span class="ui-trait-val">Show Me 智能图表推荐，拖拽极其流畅</span></div>
+          <div class="ui-trait"><span class="ui-trait-key">设计不足</span><span class="ui-trait-val">本地化差，无人民币定价，UI 偏西化</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 用户真实声音 -->
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-label">用户反馈</div>
+      <h3 class="section-title" style="font-size:18px;">来自真实用户的声音</h3>
+    </div>
+    <div class="grid-2" style="gap:12px;">
+      <div>
+        <div class="user-quote">
+          <p>"集成豆包大模型的 ChatBI，自然语言交互能力强，一线运营人员基本 2小时就能上手。"</p>
+          <div class="source">— 百度/知乎用户综合评价</div>
+        </div>
+        <div class="user-quote">
+          <p>"遇到 Join 关联等复杂操作，体验会突然降级到技术配置模式，对非技术用户不友好。"</p>
+          <div class="source">— 墨天轮技术社区</div>
+        </div>
+      </div>
+      <div>
+        <div class="user-quote">
+          <p>"帆软性能和 Tableau 接近，扛得住大数据运算，亿级数据秒级响应。在企业级数据管控上做得很到位。"</p>
+          <div class="source">— 腾讯云文章 2026年对比评测</div>
+        </div>
+        <div class="user-quote">
+          <p>"DataWind 字节系背景让一些传统企业在数据安全和合规性上有顾虑，这是需要加强信任背书的地方。"</p>
+          <div class="source">— 知乎企业用户评价</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== SECTION 4: 定价对比 ===== -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">定价策略</div>
+      <h2 class="section-title">定价模式 · 套餐对比 · 性价比分析</h2>
+      <p class="section-desc">系统梳理五款 BI 产品的定价逻辑，识别 DataWind 在定价策略上的机会与风险。</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:40px;">
+
+      <div class="price-card featured">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">🌋</span>
+          <span style="font-size:13px;font-weight:700;color:var(--dw-blue);">DataWind</span>
+        </div>
+        <div class="price-name">个人版（唯一公开）</div>
+        <div class="price-num">¥688</div>
+        <div class="price-unit">/年</div>
+        <div class="price-divider"></div>
+        <div class="price-name" style="color:var(--warn2);">企业版 / 私有化</div>
+        <div class="price-num" style="font-size:18px;color:var(--text2);">商务报价</div>
+        <div class="price-unit">需联系销售获取</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>SaaS 企业多版本</li>
+          <li>私有化部署版</li>
+          <li>数字大屏高级版</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">📊</span>
+          <span style="font-size:13px;font-weight:700;color:var(--finebi-teal);">FineBI</span>
+        </div>
+        <div class="price-name">免费试用</div>
+        <div class="price-num" style="color:var(--green);">Free</div>
+        <div class="price-unit">申请 Demo</div>
+        <div class="price-divider"></div>
+        <div class="price-name">企业授权</div>
+        <div class="price-num" style="font-size:18px;color:var(--text2);">商务报价</div>
+        <div class="price-unit">400-811-8890</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>私有化部署（主力）</li>
+          <li>36000+ 企业客户</li>
+          <li>完整培训支持体系</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">⚡</span>
+          <span style="font-size:13px;font-weight:700;color:var(--quickbi-orange);">Quick BI</span>
+        </div>
+        <div class="price-name">个人高级版</div>
+        <div class="price-num" style="color:var(--quickbi-orange);">¥158</div>
+        <div class="price-unit">/月 · 1人</div>
+        <div class="price-divider"></div>
+        <div class="price-name">企业高级版</div>
+        <div class="price-num" style="font-size:20px;">¥750</div>
+        <div class="price-unit">/月 · 10人</div>
+        <div class="price-divider"></div>
+        <div class="price-name">企业专业版</div>
+        <div class="price-num" style="font-size:17px;">¥10,000</div>
+        <div class="price-unit">/月 · 50人</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>5大智能小Q Agent</li>
+          <li>44种数据源支持</li>
+          <li>ISO 27001/27018</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">🔶</span>
+          <span style="font-size:13px;font-weight:700;color:var(--powerbi-yellow);">Power BI</span>
+        </div>
+        <div class="price-name">免费版</div>
+        <div class="price-num" style="color:var(--green);">¥0</div>
+        <div class="price-unit">个人创建报表</div>
+        <div class="price-divider"></div>
+        <div class="price-name">Pro 版</div>
+        <div class="price-num" style="color:var(--powerbi-yellow);">¥108</div>
+        <div class="price-unit">/用户/月（年付含税）</div>
+        <div class="price-divider"></div>
+        <div class="price-name">Premium Per User</div>
+        <div class="price-num" style="font-size:17px;">¥186</div>
+        <div class="price-unit">/用户/月（年付含税）</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>ROI 321%</li>
+          <li>支持支付宝/银联</li>
+          <li>Microsoft 365 含 Pro</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:12px;">
+          <span style="font-size:16px;">📈</span>
+          <span style="font-size:13px;font-weight:700;color:var(--tableau-blue);">Tableau</span>
+        </div>
+        <div class="price-name">Viewer</div>
+        <div class="price-num" style="color:var(--tableau-blue);">$15</div>
+        <div class="price-unit">/用户/月（年付 USD）</div>
+        <div class="price-divider"></div>
+        <div class="price-name">Explorer</div>
+        <div class="price-num" style="font-size:20px;">$42</div>
+        <div class="price-unit">/用户/月（年付）</div>
+        <div class="price-divider"></div>
+        <div class="price-name">Creator</div>
+        <div class="price-num" style="font-size:17px;">$75</div>
+        <div class="price-unit">/用户/月（年付）</div>
+        <ul class="price-features" style="margin-top:8px;">
+          <li>⚠️ 无人民币定价</li>
+          <li>无中国本地化支持</li>
+          <li>高阶版联系销售</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 定价洞察 -->
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-label">策略分析</div>
+      <h3 class="section-title" style="font-size:18px;">定价策略洞察</h3>
+    </div>
+    <div class="grid-2" style="gap:16px;margin-bottom:24px;">
+      <div class="insight-block weakness" data-icon="⚠️">
+        <h4>DataWind 定价透明度不足</h4>
+        <p>仅个人版 ¥688/年有公开价格，企业版全靠商务报价。相比 Quick BI 清晰的阶梯定价（¥158→¥750→¥10,000/月），DataWind 的价格不透明增加了中小企业的决策成本，不利于 SEO 自然流量转化。<br/><br/>💡 建议：推出至少一个面向中小企业的公开定价套餐，降低采购摩擦。</p>
+      </div>
+      <div class="insight-block strength" data-icon="💰">
+        <h4>个人版 ¥688/年具竞争力</h4>
+        <p>与 Quick BI 个人版 ¥158/月（≈¥1,896/年）相比，DataWind 个人版 ¥688/年价格优势显著，适合个人分析师和小团队入门尝试。<br/><br/>Power BI Pro ¥108/月在生态深度上仍具竞争力，DataWind 在获客阶段应加大个人版推广，形成口碑扩散。</p>
+      </div>
+    </div>
+
+    <!-- 价格定位对比图（SVG） -->
+    <div class="card" style="padding:28px;">
+      <h4 style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:20px;">💡 各产品入门定价横向对比（个人/基础用户）</h4>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:12px;color:var(--text2);width:90px;flex-shrink:0;">DataWind</span>
+          <div style="flex:1;background:var(--bg3);border-radius:4px;height:24px;overflow:hidden;">
+            <div style="width:19%;height:100%;background:linear-gradient(90deg,var(--dw-blue),var(--accent2));border-radius:4px;display:flex;align-items:center;padding-left:8px;">
+              <span style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap;">¥57/月</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:12px;color:var(--text2);width:90px;flex-shrink:0;">Power BI</span>
+          <div style="flex:1;background:var(--bg3);border-radius:4px;height:24px;overflow:hidden;">
+            <div style="width:30%;height:100%;background:linear-gradient(90deg,var(--powerbi-yellow),#F7971E);border-radius:4px;display:flex;align-items:center;padding-left:8px;">
+              <span style="font-size:11px;font-weight:700;color:#111;white-space:nowrap;">¥108/月</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:12px;color:var(--text2);width:90px;flex-shrink:0;">Quick BI</span>
+          <div style="flex:1;background:var(--bg3);border-radius:4px;height:24px;overflow:hidden;">
+            <div style="width:44%;height:100%;background:linear-gradient(90deg,var(--quickbi-orange),#FFB347);border-radius:4px;display:flex;align-items:center;padding-left:8px;">
+              <span style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap;">¥158/月</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:12px;color:var(--text2);width:90px;flex-shrink:0;">Tableau</span>
+          <div style="flex:1;background:var(--bg3);border-radius:4px;height:24px;overflow:hidden;">
+            <div style="width:58%;height:100%;background:linear-gradient(90deg,var(--tableau-blue),#4ECDC4);border-radius:4px;display:flex;align-items:center;padding-left:8px;">
+              <span style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap;">$42/月(Explorer)</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:12px;color:var(--text2);width:90px;flex-shrink:0;">FineBI</span>
+          <div style="flex:1;background:var(--bg3);border-radius:4px;height:24px;overflow:hidden;display:flex;align-items:center;">
+            <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--finebi-teal),#00e0ff);border-radius:4px;display:flex;align-items:center;padding-left:8px;">
+              <span style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap;">企业商务报价（无公开标准定价）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text3);margin-top:12px;">* DataWind ¥688/年折算 ¥57/月，为五款中唯一低于 ¥100/月的产品。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== SECTION 5: SWOT 竞争态势 ===== -->
+<section id="swot">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">竞争态势</div>
+      <h2 class="section-title">DataWind SWOT 竞争态势分析</h2>
+      <p class="section-desc">从优势、劣势、机会与威胁四个维度系统评估 DataWind 的竞争地位与战略方向。</p>
+    </div>
+
+    <div class="grid-2" style="gap:16px;margin-bottom:40px;">
+
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px;padding-left:12px;border-left:3px solid var(--green);">💪 优势 Strengths</h4>
+        <div class="insight-block strength" data-icon="🏆" style="margin-bottom:10px;">
+          <h4>字节跳动实战数据背书</h4>
+          <p>千亿级数据量 + 80% 内部员工使用 + 500+ 服务团队的真实生产验证，是竞品无法复制的技术可信度来源，对互联网行业客户有强吸引力。</p>
+        </div>
+        <div class="insight-block strength" data-icon="🤖" style="margin-bottom:10px;">
+          <h4>豆包大模型 AI 原生集成</h4>
+          <p>与豆包大模型的深度集成使 AI 功能不是「插件」而是「原生能力」，ChatBI 自然语言对话、AI 归因分析均处于国内领先水平。</p>
+        </div>
+        <div class="insight-block strength" data-icon="🖥️" style="margin-bottom:10px;">
+          <h4>数字孪生 + 数字大屏独有能力</h4>
+          <p>五款竞品中唯一提供 2D/3D 大屏 + 数字孪生组合，在智慧城市、工业可视化等高价值垂直场景中形成护城河。</p>
+        </div>
+        <div class="insight-block strength" data-icon="✈️">
+          <h4>飞书生态深度协同</h4>
+          <p>同属字节系，与飞书多维表格、自动化工作流的数据协同是竞品无法复制的组合优势，对飞书企业客户形成天然粘性。</p>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--warn);margin-bottom:12px;padding-left:12px;border-left:3px solid var(--warn);">🔧 劣势 Weaknesses</h4>
+        <div class="insight-block weakness" data-icon="🔒" style="margin-bottom:10px;">
+          <h4>数据安全信任度不足</h4>
+          <p>字节跳动背景引发传统行业、金融、政府类客户的数据主权顾虑，缺乏 ISO 27001/SOC2 等国际安全认证的背书支撑。</p>
+        </div>
+        <div class="insight-block weakness" data-icon="📋" style="margin-bottom:10px;">
+          <h4>复杂中国式报表能力弱</h4>
+          <p>相比帆软（多级表头、合并单元格、打印输出、填报功能），DataWind 在传统企业核心报表场景的功能深度明显不足，无法替代帆软的存量客户。</p>
+        </div>
+        <div class="insight-block weakness" data-icon="🌐" style="margin-bottom:10px;">
+          <h4>生态与社区成熟度低</h4>
+          <p>第三方教程、插件、模板、社区讨论极度匮乏，缺乏类似帆软「帆软学堂」或 Power BI「Microsoft Learn」的完整学习生态体系。</p>
+        </div>
+        <div class="insight-block weakness" data-icon="💲">
+          <h4>定价策略透明度不足</h4>
+          <p>企业版无公开定价，不利于 SEO 获客和中小企业自助购买决策，在推广阶段的转化漏斗效率显著低于 Quick BI。</p>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px;padding-left:12px;border-left:3px solid var(--accent);">🚀 机会 Opportunities</h4>
+        <div class="insight-block opportunity" data-icon="🇨🇳" style="margin-bottom:10px;">
+          <h4>国产化替代浪潮</h4>
+          <p>政府、国企、金融机构的信创需求持续推动「去 Tableau/Power BI」替代，DataWind 凭借国产背景可承接这一政策红利，但需强化安全合规认证。</p>
+        </div>
+        <div class="insight-block opportunity" data-icon="📊" style="margin-bottom:10px;">
+          <h4>AI 重塑 BI 行业窗口期</h4>
+          <p>大模型降低了 BI 工具的切换成本（用户不再需要学 DAX/LOD），DataWind 可借助 ChatBI 的低门槛优势，在 AI BI 赛道取得先发优势。</p>
+        </div>
+        <div class="insight-block opportunity" data-icon="🏭">
+          <h4>互联网出海企业增量市场</h4>
+          <p>抖音集团的全球化扩张为 DataWind 带来海外互联网客户场景，可沿着字节系出海企业形成渗透，建立国际市场的早期客户基础。</p>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--warn2);margin-bottom:12px;padding-left:12px;border-left:3px solid var(--warn2);">⚠️ 威胁 Threats</h4>
+        <div class="insight-block threat" data-icon="📊" style="margin-bottom:10px;">
+          <h4>Quick BI AI 能力快速追赶</h4>
+          <p>阿里云 Quick BI 的「智能小Q」5大 Agent 体系已系统化，品牌化程度高于 DataWind 的 AI 功能，且连续6年 Gartner 认证带来的品牌权威是短期内无法追及的。</p>
+        </div>
+        <div class="insight-block threat" data-icon="🏛️" style="margin-bottom:10px;">
+          <h4>帆软在传统企业市场的壁垒</h4>
+          <p>帆软 36000+ 企业客户的深度绑定（IT 部署 + 人员培训 + 定制化报表），使传统企业更换 BI 工具的迁移成本极高，DataWind 难以正面撼动其存量市场。</p>
+        </div>
+        <div class="insight-block threat" data-icon="🌍">
+          <h4>Power BI Microsoft 365 生态锁定</h4>
+          <p>已深度使用 Microsoft 365/Teams 的外资和合资企业，Power BI Pro 的¥108/月是 Microsoft 生态的「顺带选择」，DataWind 在此类客群中缺乏有效切入点。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 竞争雷达图（SVG版） -->
+    <div class="section-header" style="margin-bottom:16px;">
+      <div class="section-label">综合评估</div>
+      <h3 class="section-title" style="font-size:18px;">五款产品综合竞争力评分对比</h3>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="cmp-table" style="min-width:650px;">
+        <thead>
+          <tr>
+            <th>评估维度</th>
+            <th style="color:var(--dw-blue);">DataWind</th>
+            <th style="color:var(--finebi-teal);">FineBI</th>
+            <th style="color:var(--quickbi-orange);">Quick BI</th>
+            <th style="color:var(--powerbi-yellow);">Power BI</th>
+            <th style="color:var(--tableau-blue);">Tableau</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI 原生能力</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 9.0</td>
+            <td>⭐⭐⭐⭐ 7.0</td>
+            <td>⭐⭐⭐⭐⭐ 8.8</td>
+            <td>⭐⭐⭐⭐⭐ 8.6</td>
+            <td>⭐⭐⭐⭐ 8.0</td>
+          </tr>
+          <tr>
+            <td>易用性 / 上手成本</td>
+            <td>⭐⭐⭐⭐ 8.2</td>
+            <td>⭐⭐⭐⭐ 7.8</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 8.5</td>
+            <td>⭐⭐⭐⭐ 7.5</td>
+            <td>⭐⭐⭐⭐ 7.2</td>
+          </tr>
+          <tr>
+            <td>数据处理能力</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 9.2</td>
+            <td>⭐⭐⭐⭐⭐ 8.5</td>
+            <td>⭐⭐⭐⭐⭐ 8.8</td>
+            <td>⭐⭐⭐⭐⭐ 9.0</td>
+            <td>⭐⭐⭐⭐⭐ 8.8</td>
+          </tr>
+          <tr>
+            <td>国产化 / 合规适配</td>
+            <td>⭐⭐⭐⭐ 7.5</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 9.5</td>
+            <td>⭐⭐⭐⭐⭐ 9.0</td>
+            <td>⭐⭐⭐ 6.0</td>
+            <td>⭐⭐⭐ 5.0</td>
+          </tr>
+          <tr>
+            <td>生态 / 社区成熟度</td>
+            <td>⭐⭐⭐ 6.2</td>
+            <td>⭐⭐⭐⭐⭐ 9.2</td>
+            <td>⭐⭐⭐⭐⭐ 9.0</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 9.8</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 9.5</td>
+          </tr>
+          <tr>
+            <td>性价比</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 9.0</td>
+            <td>⭐⭐⭐ 6.5</td>
+            <td>⭐⭐⭐⭐ 8.0</td>
+            <td>⭐⭐⭐⭐⭐ 8.5</td>
+            <td>⭐⭐⭐ 6.0</td>
+          </tr>
+          <tr>
+            <td>UI/UX 视觉设计</td>
+            <td>⭐⭐⭐⭐ 8.0</td>
+            <td>⭐⭐⭐⭐ 7.5</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 8.5</td>
+            <td>⭐⭐⭐⭐ 8.0</td>
+            <td>⭐⭐⭐⭐ 8.2</td>
+          </tr>
+          <tr>
+            <td>企业级安全合规</td>
+            <td>⭐⭐⭐⭐ 7.0</td>
+            <td>⭐⭐⭐⭐ 7.5</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 9.2</td>
+            <td class="highlight">⭐⭐⭐⭐⭐ 9.5</td>
+            <td>⭐⭐⭐⭐⭐ 9.0</td>
+          </tr>
+          <tr style="background:var(--bg3);">
+            <td style="font-weight:800;color:var(--text);">综合加权得分</td>
+            <td style="font-weight:800;color:var(--dw-blue);">7.89</td>
+            <td style="font-weight:800;color:var(--finebi-teal);">7.94</td>
+            <td style="font-weight:800;color:var(--quickbi-orange);">8.73</td>
+            <td style="font-weight:800;color:var(--powerbi-yellow);">8.36</td>
+            <td style="font-weight:800;color:var(--tableau-blue);">7.71</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== SECTION 6: 结论 ===== -->
+<section id="conclusion">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">分析结论</div>
+      <h2 class="section-title">核心洞察与设计建议</h2>
+      <p class="section-desc">基于全维度竞品对比，提炼 DataWind 最关键的设计决策方向。</p>
+    </div>
+
+    <div class="highlight-row" style="margin-bottom:40px;">
+      <div class="highlight-item">
+        <div class="hi-icon">🥇</div>
+        <div class="hi-title">AI 原生是核心差异化赛道</div>
+        <div class="hi-text">DataWind 的豆包大模型深度集成是最难被竞品复制的核心壁垒。应持续强化 ChatBI 的精准度、多轮对话能力，以及 AI 归因分析的覆盖场景，建立「AI BI 领导者」的品牌认知。</div>
+      </div>
+      <div class="highlight-item">
+        <div class="hi-icon">🎯</div>
+        <div class="hi-title">聚焦互联网+新兴行业，避开帆软主场</div>
+        <div class="hi-text">在帆软根基深厚的制造、金融传统行业直接竞争效率极低。应深耕互联网、电商、直播、本地生活等字节系已有客户场景，以垂直行业 SaaS 化方案形成壁垒。</div>
+      </div>
+      <div class="highlight-item">
+        <div class="hi-icon">🔐</div>
+        <div class="hi-title">安全信任是突破中大型企业的关键</div>
+        <div class="hi-text">加快获取 ISO 27001、等保三级等合规认证，在产品界面增加「数据安全看板」和数据流向可视化，让用户感知到数据安全保障的存在，而非只靠销售承诺。</div>
+      </div>
+      <div class="highlight-item">
+        <div class="hi-icon">🌐</div>
+        <div class="hi-title">开放生态构建是长期竞争的必选项</div>
+        <div class="hi-text">开放模板市场（参考 Power BI 社区模板），建立「DataWind 学习中心」内容生态，激励第三方教程创作，是填补生态成熟度差距、形成口碑效应的最高效路径。</div>
+      </div>
+    </div>
+
+    <div class="conclusion-box">
+      <h3>DataWind 的竞争定位建议</h3>
+      <p>
+        DataWind 当前最具竞争优势的定位是：<strong style="color:var(--accent);">「字节验证的 AI 原生 BI，面向互联网与新兴企业」</strong>。
+        在 Quick BI 与帆软 FineBI 已占据各自主场的格局下，DataWind 的突破路径在于
+        AI 能力的极致深化、飞书生态的深度协同，以及数字孪生等差异化功能的行业渗透。
+        定价透明化和安全合规升级是两个必须尽快补齐的短板，否则将持续在「考察名单」阶段流失企业客户。
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <span class="badge badge-blue" style="font-size:12px;padding:6px 14px;">✓ AI 原生化持续领先</span>
+        <span class="badge badge-green" style="font-size:12px;padding:6px 14px;">✓ 飞书生态深度协同</span>
+        <span class="badge badge-orange" style="font-size:12px;padding:6px 14px;">⚡ 安全合规加速补齐</span>
+        <span class="badge badge-purple" style="font-size:12px;padding:6px 14px;">⚡ 定价透明化推进</span>
+        <span class="badge badge-red" style="font-size:12px;padding:6px 14px;">△ 生态社区长期建设</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <p style="margin-bottom:8px;">火山引擎 DataWind 竞品分析报告 · 2026.03</p>
+    <p>数据来源：火山引擎官网、帆软官网、阿里云官网、Microsoft 官网、Tableau 官网、百度/知乎用户评价综合整理</p>
+  </div>
+</footer>
+
+</body>
+</html>
